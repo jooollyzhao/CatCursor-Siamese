@@ -1,7 +1,6 @@
 import AppKit
 
-/// The public skin reads a compatible, user-installed Cat Cursor in place.
-/// Only six pinned, read-only resources are required. No code is downloaded.
+/// Reuse a compatible installation without modifying or launching it.
 extension LocalColors {
   static func upstreamPlayer(near app: URL, applications: [URL]? = nil) -> URL? {
     let roots = [app.deletingLastPathComponent()] + (applications ?? [
@@ -25,9 +24,8 @@ extension LocalColors {
       alert.runModal()
       return false
     }
-    guard player != nil else {
-      return explain("需要 Cat Cursor v1.0.2",
-        "请把 0xlau 的 Cat Cursor.app 放到「应用程序」或与暹罗皮肤同一目录，保留原文件名，然后重新打开皮肤。")
+    guard Bundle.main.url(forResource: "Coat", withExtension: "js") != nil else {
+      return explain("暹罗皮肤文件不完整", "请重新下载并解压暹罗皮肤。")
     }
     let active = NSRunningApplication.runningApplications(withBundleIdentifier: catID)
     guard !active.contains(where: { !$0.isTerminated }) else {

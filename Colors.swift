@@ -22,7 +22,7 @@ enum LocalColors {
     return folder.appendingPathComponent("overlay.html")
   }
   #if EXTERNAL_PLAYER
-  static let player = upstreamPlayer(near: Bundle.main.bundleURL)
+  @MainActor static var player: URL?
   #else
   static let player = findPlayer(in: .main)
   #endif
@@ -37,7 +37,7 @@ enum LocalColors {
   @MainActor static func canStart() -> Bool {
     #if EXTERNAL_PLAYER
     guard checkPublicBuild() else { return false }
-    #endif
+    #else
     guard player != nil, Bundle.main.url(forResource: "Coat", withExtension: "js") != nil else {
       let note = NSAlert()
       note.messageText = "Cat Cursor 的本地资源不完整"
@@ -45,6 +45,7 @@ enum LocalColors {
       note.runModal()
       return false
     }
+    #endif
     let ownID = Bundle.main.bundleIdentifier ?? catID
     return !NSRunningApplication.runningApplications(withBundleIdentifier: ownID).contains {
       $0.processIdentifier != ProcessInfo.processInfo.processIdentifier && !$0.isTerminated

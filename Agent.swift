@@ -90,6 +90,21 @@ final class CatAgent: NSObject, NSApplicationDelegate, WKNavigationDelegate, NSM
     scrollY += event.scrollingDeltaY * k
   }
   func applicationDidFinishLaunching(_ notification: Notification) {
+    #if EXTERNAL_PLAYER
+    Task {
+      guard let page = await FirstLaunch().resolve() else {
+        NSApp.terminate(nil)
+        return
+      }
+      LocalColors.player = page
+      startOverlay()
+    }
+    #else
+    startOverlay()
+    #endif
+  }
+
+  private func startOverlay() {
     UserDefaults.standard.register(defaults: [
       CatPrefs.size: 100.0, CatPrefs.gap: 0.0, CatPrefs.coat: true,
       CatPrefs.speed: 2000.0, CatPrefs.hideCursor: false,

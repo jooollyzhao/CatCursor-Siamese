@@ -12,7 +12,7 @@ cp -R Resources/{CatCursor.icns,en.lproj,zh-Hans.lproj} LICENSE.txt THIRD_PARTY_
 cat Tint.js Color.js > "$res/Coat.js"
 swiftc -D EXTERNAL_PLAYER -swift-version 6 -O -target arm64-apple-macos14.0 \
   -module-cache-path "$PWD/build/ModuleCache" \
-  Agent.swift App.swift Colors.swift ExternalPlayer.swift Input.swift Settings.swift \
+  Agent.swift App.swift Colors.swift ExternalPlayer.swift PlayerStore.swift FirstLaunch.swift Input.swift Settings.swift \
   -o "$contents/MacOS/CatCursorSiamese"
 codesign --force --sign - --timestamp=none "$target"
 codesign --verify --strict --deep "$target"
