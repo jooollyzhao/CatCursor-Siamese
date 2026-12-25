@@ -1,0 +1,16 @@
+.DS_Store
+*.app/
+*.dmg
+*.zip
+build/
+dist/
+.swiftpm/
+.build/
+*.xcuserstate
+*.dSYM/
+*.pem
+*.p12
+*.mobileprovision
+*.provisionprofile
+.env*
+备份/
