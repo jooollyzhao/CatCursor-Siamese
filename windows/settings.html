@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Cat Cursor · 暹罗</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.4 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:#312a27;background:#faf9f7;--accent:#975c36;--line:#e6e0da}
+body{margin:0 auto;padding:20px 22px 16px;max-width:520px;user-select:none}
+button,input{font:inherit;cursor:pointer}
+button{border:0;border-radius:20px;font-weight:600;transition:filter .12s,transform .1s;background:#ece6de;color:#332520;height:32px}
+button:not(:disabled):hover{filter:brightness(.95)}
+button:active{transform:scale(.95)}
+button:focus-visible,input:focus-visible{outline:2px solid #2977cf;outline-offset:3px}
+section{position:relative;background:linear-gradient(137deg,#f4efe3 14%,#dee6da 95%);border-radius:16px;overflow:hidden}
+#sample{display:block;width:100%;height:196px}
+#coat{position:absolute;top:15px;right:14px;display:flex;gap:10px}
+#coat button{font-size:13px;width:54px;border:1px solid #ffffffbc}
+[data-kind="0"]{background:#101012;color:white}
+[data-kind="1"]{background:#f4e0bb}
+button[aria-pressed=true]{outline:2.5px solid #e99b19;outline-offset:1px}
+#tones{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;min-width:0}
+#tones button{font-size:13px;height:30px}
+#tones button:last-child{color:white}
+.line{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;min-height:40px}
+#level{margin:18px 0 7px}
+#level[aria-disabled=true]{opacity:.42;pointer-events:none}
+label{display:grid;grid-template-columns:96px 1fr 52px;gap:12px;align-items:center;height:44px}
+input{accent-color:var(--accent);margin:0;width:100%}
+output{font:13px "Segoe UI",system-ui;text-align:right;font-variant-numeric:tabular-nums;color:#755f52}
+footer{margin-top:12px;border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;justify-content:space-between}
+footer span{font-size:12px;color:#796c64}footer button{padding:0 15px;font-size:13px}#pause{background:#eee8e1}#exit{background:transparent;color:#755f52}
+@media(prefers-color-scheme:dark){
+:root{background:#222122;color:#efe6de;--accent:#e8b287;--line:#464142}
+output,footer span,#exit{color:#d8c7b9}
+section{background:linear-gradient(130deg,#393030,#303633)}
+}
+</style></head>
+<body>
+<canvas hidden width="960" height="960"></canvas>
+<section>
+ <canvas id="sample" aria-label="小猫和鼠标的预览"></canvas>
+ <div id="coat" role="group" aria-label="选择猫咪"><button data-kind="0">黑猫</button><button data-kind="1">暹罗</button></div>
+</section>
+<div class="line" id="level"><span>暹罗糊度</span><div id="tones" role="group" aria-label="暹罗糊度"></div></div>
+<label>猫咪大小<input id="size" type="range" min="50" max="150"><output for="size"></output></label>
+<label>光标间距<input id="gap" type="range" min="0" max="60"><output for="gap"></output></label>
+<label>最大跟随速度<input id="speed" type="range" min="300" max="2500" step="50"><output for="speed"></output></label>
+<footer><span>关闭窗口后在托盘运行</span><div><button id="pause">暂停跟随</button><button id="exit">退出</button></div></footer>
+<script>document.querySelector('canvas').getContext('2d',{willReadFrequently:true});</script>
+<!-- PLAYER -->
+</body></html>

@@ -1,0 +1,35 @@
+Cat Cursor · 暹罗　Windows x64 1.2.2 预览版
+
+适合 Windows 10（22H2）和 Windows 11 的 64 位 Intel / AMD 电脑。
+本包尚未进行 Windows 实机测试，EXE 尚未签名。
+
+打开小猫
+更新前先右键任务栏通知区域的猫头，选择「退出」。已有配色和设置会保留。
+在 ZIP 上点右键 → 全部解压，进入 CatCursor-Siamese 文件夹，双击 CatCursor-Siamese.exe。
+请保留同目录的 WebView2Loader.dll。程序无需管理员权限，不会设置开机启动。
+需要 Microsoft Edge WebView2 Evergreen 运行时。若提示缺少或需要更新，可从微软页面获取 x64 版本。
+https://developer.microsoft.com/microsoft-edge/webview2/#download
+
+第一次打开
+本包不含原版动画。程序先检查本地缓存，第一版已有的完整资源可以继续用。
+缺少文件时会从 GitHub 获取 0xlau 的 Cat Cursor v1.0.2 原包（约 3 MB）。通过校验后保存在本机，后续可离线使用。
+如果下载失败，可手动下载下方发布页中的 CatCursor-macOS-universal.zip，保留文件名，放到 EXE 旁，点「重试」即可。原包不用解压。
+https://github.com/0xlau/CatCursor/releases/tag/v1.0.2
+Windows 只使用其中的动画和显示脚本，不会运行 Mac 应用。
+
+使用
+把鼠标移出设置窗口，小猫会跟随指针。轻点鼠标伸爪，按住并拖动伸展，安静一会儿会坐下、睡觉。
+选「暹罗」后，可以在奶油、浅烘、深烘、焦糊间切换，也可以切回黑猫。毛色、大小、间距和最大跟随速度会保存在本机。
+保留 Windows 系统光标，小猫不发声。滚轮、前台窗口和输出音量变化可以触发动作。
+关闭设置窗口后，小猫留在任务栏右下角的通知区域，可能收在向上箭头里。
+左键点猫头打开设置，右键快速换色、暂停或退出。再次双击 EXE 也可以找回设置。
+
+移除
+在通知区域退出后，删除解压文件夹即可。要同时清除设置和缓存，可以删除 %LOCALAPPDATA%\CatCursorSiamese。
+
+来源
+猫咪设计、动作和动画引擎来自 @bitan_builds 的 Cat cursor 网页原作。
+https://cat-cursor-xi.vercel.app/
+显示脚本和交互参考 0xlau/CatCursor v1.0.2。暹罗配色和 Windows 桌面适配由 jooollyzhao 项目提供。
+https://github.com/jooollyzhao/CatCursor-Siamese
+WebView2Loader.dll 来自 Microsoft.Web.WebView2 SDK 1.0.2903.40。读取 ZIP 使用 miniz 3.1.0。授权说明见 licenses 文件夹。

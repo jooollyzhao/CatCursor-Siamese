@@ -1,0 +1,26 @@
+#include <windows.h>
+101 ICON "cat.ico"
+1 RT_MANIFEST "app.manifest"
+1 VERSIONINFO
+ FILEVERSION 1,2,2,0
+ PRODUCTVERSION 1,2,2,0
+ FILEOS 0x40004
+ FILETYPE 1
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "CompanyName", "jooollyzhao"
+   VALUE "ProductName", "Cat Cursor Siamese"
+   VALUE "FileDescription", "Cat Cursor Siamese for Windows"
+   VALUE "FileVersion", "1.2.2.0"
+   VALUE "ProductVersion", "1.2.2"
+   VALUE "OriginalFilename", "CatCursor-Siamese.exe"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+   VALUE "Translation", 0x409,1200
+ END
+END
