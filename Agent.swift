@@ -107,7 +107,7 @@ final class CatAgent: NSObject, NSApplicationDelegate, WKNavigationDelegate, NSM
   private func startOverlay() {
     UserDefaults.standard.register(defaults: [
       CatPrefs.size: 100.0, CatPrefs.gap: 0.0, CatPrefs.coat: true,
-      CatPrefs.speed: 2000.0, CatPrefs.hideCursor: false,
+      CatPrefs.depth: SealDepth.cream.rawValue, CatPrefs.speed: 2000.0, CatPrefs.hideCursor: false,
     ])
     makeMenu()
     if CommandLine.arguments.contains("--settings") { showSettings() }
@@ -262,12 +262,13 @@ final class CatAgent: NSObject, NSApplicationDelegate, WKNavigationDelegate, NSM
     let scale = min(1.5, max(0.5, prefs.double(forKey: CatPrefs.size) / 100))
     let gap = min(60, max(0, prefs.double(forKey: CatPrefs.gap)))
     let orange = prefs.bool(forKey: CatPrefs.coat)
+    let depth = SealDepth(rawValue: prefs.integer(forKey: CatPrefs.depth)) ?? .cream
     var edge = 0
     if let screen = NSScreen.screens.first(where: { $0.frame.contains(p) }) {
       if p.x - screen.frame.minX < 100 * scale { edge = -1 }
       if screen.frame.maxX - p.x < 100 * scale { edge = 1 }
     }
-    let script =
+    let script = depth.script +
       "paint(\(p.x+100000),\(100000-p.y),\(hit),\(reset),\(orange),\(scale),\(gap),\(held),\(scrollX),\(scrollY),'\(action)',\(edge))"
     hit = 0
     scrollX = 0

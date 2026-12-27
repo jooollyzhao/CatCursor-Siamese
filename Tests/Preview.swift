@@ -30,19 +30,30 @@ import WebKit
    (()=>{
      if(!window.tintAvailable)throw Error('tint unavailable');
      const snap=()=>ctx.getImageData(0,0,canvas.width,canvas.height).data;
-     preview(false,1.4,0,false);
-     const black=snap();
-     preview(true,1.4,0,false);
-     const coat=snap();
-     let cream=0, ice=0, mismatched=0;
-     for(let i=0;i<coat.length;i+=4){
-       if(black[i+3]!==coat[i+3])mismatched++;
-       if(coat[i]>220&&coat[i+1]>200&&coat[i+2]<204&&coat[i+3]>240)cream++;
-       if(coat[i]<170&&coat[i+1]>177&&coat[i+2]>220&&coat[i+3]>180)ice++;
+     function render(siamese){
+       preview(siamese,1.4,0,false);
+       return snap();
      }
-     if(cream<300||ice<12||mismatched>0)throw Error(JSON.stringify({cream,ice,mismatched}));
+     const black=render(false), original=render(true);
+     const colors=[0xF4E0BB,0xDFC2AA,0xB9A38E,0x80695F];
+     const counts=colors.map((body,depth)=>{
+       window.sealPointDepth=depth;
+       const coat=render(true);
+       let fur=0,ice=0;
+       for(let i=0;i<coat.length;i+=4){
+         if(coat[i+3]!==black[i+3])throw Error('Silhouette changed at depth '+depth);
+         const rgb=(coat[i]<<16)|(coat[i+1]<<8)|coat[i+2];
+         if(rgb===body)fur++;
+         if(rgb===0x84D8FA)ice++;
+       }
+       if(fur<300||ice<12)throw Error(JSON.stringify({depth,fur,ice}));
+       if(render(false).some((v,i)=>v!==black[i]))throw Error('Black coat changed');
+       return {depth,fur,ice};
+     });
+     window.sealPointDepth=0;
+     if(render(true).some((v,i)=>v!==original[i]))throw Error('Default coat changed');
      document.body.style.background='linear-gradient(135deg,#f5f0e3,#dee6d9)';
-     return JSON.stringify({cream,ice,mismatched});
+     return JSON.stringify(counts);
    })()
    """
    view.evaluateJavaScript(js) { value,error in

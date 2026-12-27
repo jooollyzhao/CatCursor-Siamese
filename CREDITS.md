@@ -1,18 +1,18 @@
 # 来源与改动
 
-[Cat cursor](https://cat-cursor-xi.vercel.app/#play) 的猫咪设计和动画引擎由 [@bitan_builds](https://x.com/bitan_builds) 创作。感谢 [0xlau](https://github.com/0xlau) 把这只猫带到 Mac 桌面。本项目只为它加了一套暹罗配色和相应的接入代码。
+[Cat cursor](https://cat-cursor-xi.vercel.app/#play) 的猫咪设计和动画引擎由 [@bitan_builds](https://x.com/bitan_builds) 创作。感谢 [0xlau](https://github.com/0xlau) 把这只猫带到 Mac 桌面。本项目为它加了四档暹罗配色和相应的接入代码。
 
 Mac 客户端基于 [0xlau/CatCursor v1.0.2](https://github.com/0xlau/CatCursor/tree/3fce9a372faf1710adb437d3466d3161b50f4a3b)。以下链接均指向采用的版本。
 
 | 本仓库文件 | 来源和改动 |
 | --- | --- |
 | [Input.swift](Input.swift) | 沿用 [Motion/Input.swift](https://github.com/0xlau/CatCursor/blob/v1.0.2/Sources/CatCursor/Motion/Input.swift) 的跟随、拖拽和音量变化检测。 |
-| [App.swift](App.swift)、[Agent.swift](Agent.swift)、[Settings.swift](Settings.swift) | 改自 [App 目录](https://github.com/0xlau/CatCursor/tree/v1.0.2/Sources/CatCursor/App)。接入皮肤，在设置预览和桌面上共用同一套颜色。橘猫选项改成暹罗，默认选择暹罗，显示系统箭头，初始最大跟随速度设为 2000。 |
+| [App.swift](App.swift)、[Agent.swift](Agent.swift)、[Settings.swift](Settings.swift) | 改自 [App 目录](https://github.com/0xlau/CatCursor/tree/v1.0.2/Sources/CatCursor/App)。接入皮肤，保存用户选择的毛色档位，并同步到设置预览和桌面。橘猫选项改成暹罗，默认选择暹罗，显示系统箭头，初始最大跟随速度设为 2000。 |
 | [Resources](Resources) 中的中英文界面文案 | 沿用 [Assets](https://github.com/0xlau/CatCursor/tree/v1.0.2/Assets) 的本地化字符串。 |
-| [Tint.js](Tint.js)、[Color.js](Color.js) | 本项目新增的毛色和眼圈绘制逻辑。 |
+| [Tint.js](Tint.js)、[Color.js](Color.js) | 本项目新增的四档毛色和眼圈绘制逻辑。 |
 | [Colors.swift](Colors.swift)、[ExternalPlayer.swift](ExternalPlayer.swift) | 本项目新增的配色加载、资源匹配和原版定位逻辑。 |
 | [FirstLaunch.swift](FirstLaunch.swift)、[PlayerStore.swift](PlayerStore.swift) | 首次运行时按需下载和校验上游发布包，管理离线依赖。 |
-| [预览图](docs/siamese.png) | 本机运行皮肤的静态预览。猫咪造型和姿态来自 @bitan_builds，配色来自本项目。 |
+| [四档配色对比](docs/siamese-depths.png)、[原色预览](docs/siamese.png) | 本机运行皮肤的静态预览。猫咪造型和姿态来自 @bitan_builds，配色来自本项目。 |
 
 ## 原作与许可
 

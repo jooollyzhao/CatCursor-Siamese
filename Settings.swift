@@ -3,14 +3,43 @@ import WebKit
 
 enum CatPrefs {
   static let coat = "cat.localSealPoint"
+  static let depth = "cat.sealPointDepth"
   static let size = "cat.size"
   static let gap = "cat.gap"
   static let speed = "cat.maxFollowSpeed"
   static let hideCursor = "cat.hideCursor"
 }
 
+enum SealDepth: Int, CaseIterable {
+  case cream, light, medium, dark
+
+  var label: String {
+    switch self {
+    case .cream: "奶油"
+    case .light: "浅烘"
+    case .medium: "深烘"
+    case .dark: "焦糊"
+    }
+  }
+
+  // Match the body colors in Tint.js, including the original cream.
+  var swatch: Color {
+    let rgb: Int = switch self {
+    case .cream: 0xF4E0BB
+    case .light: 0xDFC2AA
+    case .medium: 0xB9A38E
+    case .dark: 0x80695F
+    }
+    return Color(.sRGB, red: Double(rgb >> 16) / 255, green: Double((rgb >> 8) & 255) / 255,
+                 blue: Double(rgb & 255) / 255)
+  }
+
+  var script: String { "window.sealPointDepth=\(rawValue);" }
+}
+
 struct CatSettings: View {
   @AppStorage(CatPrefs.coat) private var orange = true
+  @AppStorage(CatPrefs.depth) private var depth: SealDepth = .cream
   @AppStorage(CatPrefs.size) private var size = 100.0
   @AppStorage(CatPrefs.gap) private var gap = 0.0
   @AppStorage(CatPrefs.speed) private var speed = 2000.0
@@ -18,7 +47,7 @@ struct CatSettings: View {
 
   var body: some View {
     VStack(spacing: 20) {
-      CatPreview(orange: orange, size: size, gap: gap, hideCursor: hideCursor)
+      CatPreview(orange: orange, depth: depth, size: size, gap: gap, hideCursor: hideCursor)
         .frame(height: 192)
         .allowsHitTesting(false)
         .background(
@@ -39,6 +68,18 @@ struct CatSettings: View {
           .accessibilityLabel("Choose a cat")
         }
       Grid(alignment: .leading, horizontalSpacing: 22, verticalSpacing: 16) {
+        GridRow {
+          Text("暹罗糊度")
+          HStack(spacing: 6) {
+            ForEach(SealDepth.allCases, id: \.self) { tone in
+              depthButton(tone)
+            }
+          }
+          .accessibilityElement(children: .contain)
+          .accessibilityLabel("暹罗糊度")
+        }
+        .disabled(!orange)
+        .opacity(orange ? 1 : 0.45)
         row(String(localized: "Cat size"), value: $size, range: 50...150)
         row(String(localized: "Pointer gap"), value: $gap, range: 0...60)
         row(String(localized: "Max follow speed"), value: $speed, range: CatFollower.speeds)
@@ -53,6 +94,25 @@ struct CatSettings: View {
         Toggle("Hide system pointer", isOn: $hideCursor).labelsHidden().toggleStyle(.switch)
       }
     }.padding(22).frame(width: 440)
+  }
+
+  private func depthButton(_ tone: SealDepth) -> some View {
+    let selected = orange && tone == depth
+    return Button { depth = tone } label: {
+      Text(tone.label).font(.system(size: 12, weight: .semibold))
+        .foregroundStyle(tone == .dark ? .white : Color(red: 0.20, green: 0.14, blue: 0.13))
+        .frame(maxWidth: .infinity, minHeight: 26)
+        .background(tone.swatch, in: Capsule())
+        .padding(3)
+        .overlay {
+          if selected {
+            Capsule().strokeBorder(Color(red: 0.9, green: 0.62, blue: 0.1), lineWidth: 2)
+          }
+        }
+        .contentShape(Capsule())
+    }
+    .buttonStyle(.plain)
+    .accessibilityAddTraits(selected ? .isSelected : [])
   }
 
   private func avatar(_ isOrange: Bool) -> some View {
@@ -79,6 +139,7 @@ struct CatSettings: View {
 
 private struct CatPreview: NSViewRepresentable {
   let orange: Bool
+  let depth: SealDepth
   let size: Double
   let gap: Double
   let hideCursor: Bool
@@ -95,7 +156,7 @@ private struct CatPreview: NSViewRepresentable {
   }
   func updateNSView(_ web: WKWebView, context: Context) {
     let bridge = context.coordinator
-    bridge.js = "preview(\(orange),\(size/100),\(gap),\(hideCursor))"
+    bridge.js = depth.script + "preview(\(orange),\(size/100),\(gap),\(hideCursor))"
     if bridge.ready { web.evaluateJavaScript(bridge.js) }
   }
   final class Bridge: NSObject, WKNavigationDelegate {
